@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow Serum — Brightening Niacinamide + Vitamin C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FAF7F2;
+    --ivory-dark: #F2EDE4;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-dark: #A8843F;
+    --nude: #E8C4B0;
+    --nude-light: #F5E6DE;
+    --nude-dark: #D4A088;
+    --brown-text: #3D2B1F;
+    --brown-mid: #7A5C48;
+    --brown-light: #B09080;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--ivory);
+    color: var(--brown-text);
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── SCROLL REVEAL ─────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s cubic-bezier(.22,.68,0,1.2), transform 0.75s cubic-bezier(.22,.68,0,1.2);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── HERO ───────────────────────────────────── */
+  .hero {
+    min-height: 100svh;
+    background: linear-gradient(165deg, #FAF7F2 0%, #F5EDE3 40%, #EED9C8 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 28px 80px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,196,176,0.25) 0%, transparent 70%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,169,110,0.12);
+    border: 1px solid rgba(201,169,110,0.35);
+    border-radius: 100px;
+    padding: 7px 18px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 28px;
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero-badge::before {
+    content: '✦';
+    font-size: 9px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 16vw, 72px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--brown-text);
+    margin-bottom: 6px;
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-dark);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 5vw, 22px);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brown-mid);
+    margin-bottom: 22px;
+    animation: fadeDown 0.8s 0.18s ease both;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    animation: fadeDown 0.8s 0.26s ease both;
+  }
+  .hero-divider span {
+    height: 1px;
+    width: 40px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .hero-divider span:last-child {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .hero-divider i {
+    font-style: normal;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    font-weight: 400;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    color: var(--brown-mid);
+    max-width: 300px;
+    line-height: 1.8;
+    margin-bottom: 36px;
+    font-weight: 300;
+    animation: fadeDown 0.8s 0.32s ease both;
+  }
+
+  .hero-bottle {
+    width: 140px;
+    height: 200px;
+    margin: 0 auto 36px;
+    position: relative;
+    animation: floatUp 0.9s 0.15s cubic-bezier(.22,.68,0,1.2) both;
+  }
+  .bottle-body {
+    width: 80px;
+    height: 160px;
+    background: linear-gradient(145deg, #F8F0E8 0%, #E8D5B0 35%, #C9A96E 65%, #A8843F 100%);
+    border-radius: 14px 14px 18px 18px;
+    position: absolute;
+    left: 50%; top: 40px;
+    transform: translateX(-50%);
+    box-shadow: 4px 8px 32px rgba(168,132,63,0.25), -2px -4px 12px rgba(255,255,255,0.6);
+  }
+  .bottle-neck {
+    width: 32px;
+    height: 30px;
+    background: linear-gradient(145deg, #EDD9B0, #C9A96E);
+    border-radius: 4px 4px 0 0;
+    position: absolute;
+    left: 50%; top: 14px;
+    transform: translateX(-50%);
+    box-shadow: 2px 4px 12px rgba(168,132,63,0.2);
+  }
+  .bottle-cap {
+    width: 40px;
+    height: 18px;
+    background: linear-gradient(145deg, #3D2B1F, #6B4A38);
+    border-radius: 6px 6px 2px 2px;
+    position: absolute;
+    left: 50%; top: 0;
+    transform: translateX(-50%);
+  }
+  .bottle-label {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 64px;
+  }
+  .bottle-label span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    color: var(--brown-text);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .bottle-label small {
+    display: block;
+    font-size: 7px;
+    color: var(--brown-mid);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .bottle-glow {
+    position: absolute;
+    bottom: -10px; left: 50%;
+    transform: translateX(-50%);
+    width: 120px; height: 30px;
+    background: radial-gradient(ellipse, rgba(201,169,110,0.35) 0%, transparent 70%);
+  }
+
+  .hero-price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s 0.38s ease both;
+  }
+  .price-label {
+    font-size: 12px;
+    color: var(--brown-mid);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--brown-text);
+    letter-spacing: -0.02em;
+  }
+  .price-strikethrough {
+    font-size: 14px;
+    color: var(--brown-light);
+    text-decoration: line-through;
+    font-weight: 300;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, #D4B07A 100%);
+    color: var(--white);
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 40px;
+    border-radius: 100px;
+    min-height: 52px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(168,132,63,0.35), 0 2px 8px rgba(168,132,63,0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: fadeDown 0.8s 0.44s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    border-radius: inherit;
+  }
+  .btn-primary:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 16px rgba(168,132,63,0.3);
+  }
+  .btn-primary svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 32px;
+    animation: fadeDown 0.8s 0.5s ease both;
+  }
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .trust-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--gold-dark);
+    line-height: 1;
+  }
+  .trust-text {
+    font-size: 10px;
+    color: var(--brown-light);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .trust-dot {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    margin-top: 8px;
+  }
+
+  /* ── SCROLL INDICATOR ─────────────────────── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: fadeDown 0.8s 0.8s ease both;
+  }
+  .scroll-hint span {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 1.8s ease-in-out infinite;
+  }
+
+  /* ── SECTION BASE ─────────────────────────── */
+  section { padding: 72px 28px; }
+
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    max-width: 24px;
+    height: 1px;
+    background: var(--gold-light);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 9vw, 42px);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--brown-text);
+    margin-bottom: 14px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-dark); }
+  .section-desc {
+    font-size: 14px;
+    color: var(--brown-mid);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ── BENEFITS ─────────────────────────────── */
+  .benefits {
+    background: var(--white);
+    text-align: center;
+  }
+  .benefits-header { margin-bottom: 48px; }
+
+  .benefits-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .benefit-card {
+    background: linear-gradient(145deg, #FFFCF8 0%, #FAF4EC 100%);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 20px;
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .benefit-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--nude-light) 0%, var(--gold-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 26px;
+  }
+  .benefit-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--brown-text);
+    margin-bottom: 10px;
+  }
+  .benefit-desc {
+    font-size: 13.5px;
+    color: var(--brown-mid);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .benefit-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    background: rgba(201,169,110,0.1);
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  /* ── HOW TO USE ──────────────────────────── */
+  .how-to {
+    background: linear-gradient(175deg, var(--ivory) 0%, var(--ivory-dark) 100%);
+    text-align: center;
+  }
+  .how-to-header { margin-bottom: 48px; }
+
+  .steps-container { display: flex; flex-direction: column; gap: 0; }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    text-align: left;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    position: relative;
+  }
+  .step-item:last-child { border-bottom: none; }
+
+  .step-num-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+  }
+  .step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--white);
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(168,132,63,0.3);
+  }
+  .step-connector {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold-light), transparent);
+    margin-top: 4px;
+  }
+  .step-item:last-child .step-connector { display: none; }
+
+  .step-content { padding-top: 10px; }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--brown-text);
+    margin-bottom: 7px;
+  }
+  .step-desc {
+    font-size: 13.5px;
+    color: var(--brown-mid);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .step-tip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--gold-dark);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+  .step-tip::before { content: '★'; font-size: 10px; }
+
+  /* ── TESTIMONIALS ─────────────────────────── */
+  .testimonials {
+    background: var(--brown-text);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 300px;
+    color: rgba(201,169,110,0.06);
+    position: absolute;
+    top: -60px; left: -20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .testimonials .section-eyebrow { color: var(--gold-light); }
+  .testimonials .section-eyebrow::before,
+  .testimonials .section-eyebrow::after { background: rgba(201,169,110,0.3); }
+  .testimonials .section-title { color: var(--ivory); }
+  .testimonials .section-desc { color: rgba(250,247,242,0.6); }
+
+  .testi-header { margin-bottom: 48px; }
+  .testi-grid { display: flex; flex-direction: column; gap: 24px; }
+
+  .testi-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: left;
+    position: relative;
+  }
+  .testi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 24px; right: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,169,110,0.4), transparent);
+  }
+  .testi-stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 16px;
+  }
+  .star { color: var(--gold); font-size: 14px; }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ivory);
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--nude) 0%, var(--gold-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--brown-text);
+    flex-shrink: 0;
+    border: 2px solid rgba(201,169,110,0.3);
+  }
+  .author-info { display: flex; flex-direction: column; gap: 2px; }
+  .author-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ivory);
+    letter-spacing: 0.03em;
+  }
+  .author-meta {
+    font-size: 11.5px;
+    color: rgba(250,247,242,0.4);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+  .verified-badge {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .verified-badge::before { content: '✓'; font-size: 11px; }
+
+  /* ── OFFER ────────────────────────────────── */
+  .offer {
+    background: linear-gradient(145deg, #FDF8F1 0%, #F7EDDE 50%, #F0E2CC 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .offer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(201,169,110,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .offer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #C9363633;
+    border: 1px solid rgba(180,50,50,0.25);
+    color: #B03030;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .pulse-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #C93636;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  .offer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 10vw, 46px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--brown-text);
+    margin-bottom: 16px;
+  }
+  .offer-title em { font-style: italic; color: var(--gold-dark); }
+  .offer-desc {
+    font-size: 14px;
+    color: var(--brown-mid);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 320px;
+    margin: 0 auto 40px;
+  }
+
+  .countdown-wrap {
+    background: var(--white);
+    border: 1px solid rgba(201,169,110,0.25);
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 36px;
+    box-shadow: 0 8px 40px rgba(168,132,63,0.1);
+  }
+  .countdown-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .countdown-timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .time-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 60px;
+  }
+  .time-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 500;
+    color: var(--brown-text);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .time-label {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    margin-top: 4px;
+    font-weight: 400;
+  }
+  .time-sep {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    opacity: 0.6;
+  }
+
+  .offer-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .price-old {
+    font-size: 18px;
+    color: var(--brown-light);
+    text-decoration: line-through;
+    font-weight: 300;
+  }
+  .price-new {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--brown-text);
+    letter-spacing: -0.02em;
+  }
+  .price-save {
+    background: linear-gradient(135deg, #C93636, #A82020);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+
+  .offer-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+    text-align: left;
+  }
+  .offer-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--brown-mid);
+    font-weight: 300;
+  }
+  .feature-check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ───────────────────────────────── */
+  footer {
+    background: var(--brown-text);
+    padding: 52px 28px 100px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--ivory);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .footer-logo em { font-style: italic; color: var(--gold); }
+  .footer-tagline {
+    font-size: 11px;
+    color: rgba(250,247,242,0.4);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .footer-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,169,110,0.4), transparent);
+    margin: 0 auto 28px;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .footer-link {
+    font-size: 12px;
+    color: rgba(250,247,242,0.45);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: var(--gold-light); }
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(250,247,242,0.25);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── WA FLOATING BUTTON ──────────────────── */
+  .wa-float {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: var(--white);
+    text-decoration: none;
+    padding: 14px 22px 14px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 28px rgba(37,211,102,0.4), 0 2px 8px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: floatUp 0.6s 1s cubic-bezier(.22,.68,0,1.2) both;
+    min-height: 52px;
+  }
+  .wa-float:active { transform: scale(0.96); }
+  .wa-float svg { width: 22px; height: 22px; flex-shrink: 0; }
+  .wa-ping {
+    position: absolute;
+    top: -4px; right: -4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #FF4B4B;
+    border: 2px solid var(--white);
+    animation: ping 2s ease-in-out infinite;
+  }
+
+  /* ── ANIMATIONS ──────────────────────────── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); transform-origin: top; }
+    50%       { opacity: 1;   transform: scaleY(1); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%       { transform: scale(1.4); opacity: 0.6; }
+  }
+  @keyframes ping {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%       { transform: scale(1.3); opacity: 0.7; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+  .hero-bottle { animation: floatUp 0.9s 0.15s cubic-bezier(.22,.68,0,1.2) both, float 4s 1.5s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  HERO                                       -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-badge">Brightening Serum</div>
+
+  <div class="hero-bottle" aria-hidden="true">
+    <div class="bottle-cap"></div>
+    <div class="bottle-neck"></div>
+    <div class="bottle-body">
+      <div class="bottle-label">
+        <span>GLOW</span>
+        <small>Serum</small>
+        <small>30ml</small>
+      </div>
+    </div>
+    <div class="bottle-glow"></div>
+  </div>
+
+  <h1 class="hero-title"><em>Glow</em> dari<br>Dalam</h1>
+  <p class="hero-subtitle">Your Skin, Radiant</p>
+
+  <div class="hero-divider">
+    <span></span>
+    <i>Niacinamide · Vitamin C · Hyaluronic Acid</i>
+    <span></span>
+  </div>
+
+  <p class="hero-desc">
+    Formula brightening eksklusif yang menyamarkan flek hitam, mencerahkan, dan melembapkan kulit dalam sekali pakai.
+  </p>
+
+  <div class="hero-price">
+    <span class="price-label">Hanya</span>
+    <span class="price-amount">Rp149.000</span>
+    <span class="price-strikethrough">Rp220.000</span>
+  </div>
+
+  <a href="https://wa.me/628123456789?text=Halo,%20saya%20ingin%20memesan%20Glow%20Serum!" 
+     class="btn-primary" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Beli Sekarang
+  </a>
+
+  <div class="hero-trust">
+    <div class="trust-item">
+      <span class="trust-num">4.9</span>
+      <span class="trust-text">Rating</span>
+    </div>
+    <div class="trust-dot"></div>
+    <div class="trust-item">
+      <span class="trust-num">2.4K+</span>
+      <span class="trust-text">Pelanggan</span>
+    </div>
+    <div class="trust-dot"></div>
+    <div class="trust-item">
+      <span class="trust-num">14 Hari</span>
+      <span class="trust-text">Terlihat Beda</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  BENEFITS                                   -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="benefits">
+  <div class="benefits-header reveal">
+    <div class="section-eyebrow">Manfaat Utama</div>
+    <h2 class="section-title">Tiga <em>Keajaiban</em><br>dalam Satu Botol</h2>
+    <p class="section-desc">Diformulasikan dengan bahan aktif dermatologi-grade untuk hasil yang nyata.</p>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card reveal reveal-delay-1">
+      <div class="benefit-icon">✨</div>
+      <h3 class="benefit-name">Cerahkan Kulit</h3>
+      <p class="benefit-desc">Niacinamide 10% bekerja menekan produksi melanin secara bertahap, memberikan efek cerah merata yang tahan lama tanpa iritasi.</p>
+      <span class="benefit-tag">Niacinamide 10%</span>
+    </div>
+
+    <div class="benefit-card reveal reveal-delay-2">
+      <div class="benefit-icon">🌿</div>
+      <h3 class="benefit-name">Samarkan Flek</h3>
+      <p class="benefit-desc">Vitamin C stabil dalam formula kami menarget hiperpigmentasi dan bekas jerawat, menyamarkan noda gelap dari lapisan kulit terdalam.</p>
+      <span class="benefit-tag">Vitamin C Stable</span>
+    </div>
+
+    <div class="benefit-card reveal reveal-delay-3">
+      <div class="benefit-icon">💧</div>
+      <h3 class="benefit-name">Hidrasi Intensif</h3>
+      <p class="benefit-desc">Hyaluronic Acid menarik kelembapan dan mengunci moisture hingga 72 jam, menjaga kulit tetap plump, lembut, dan sehat sepanjang hari.</p>
+      <span class="benefit-tag">Hyaluronic Acid</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  HOW TO USE                                 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="how-to">
+  <div class="how-to-header reveal">
+    <div class="section-eyebrow">Cara Penggunaan</div>
+    <h2 class="section-title">Ritual <em>Tiga</em><br>Langkah</h2>
+    <p class="section-desc">Sempurna untuk rutinitas pagi dan malam hari.</p>
+  </div>
+
+  <div class="steps-container">
+    <div class="step-item reveal">
+      <div class="step-num-wrap">
+        <div class="step-num">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-content">
+        <h3 class="step-title">Bersihkan Wajah</h3>
+        <p class="step-desc">Cuci wajah dengan pembersih wajah favoritmu. Pastikan kulit dalam kondisi bersih dan sedikit lembap sebelum mengaplikasikan serum.</p>
+        <span class="step-tip">Gunakan air hangat-dingin untuk membuka pori</span>
+      </div>
+    </div>
+
+    <div class="step-item reveal reveal-delay-1">
+      <div class="step-num-wrap">
+        <div class="step-num">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-content">
+        <h3 class="step-title">Aplikasikan Serum</h3>
+        <p class="step-desc">Teteskan 2–3 tetes Glow Serum pada ujung jari. Ratakan dengan lembut ke seluruh wajah dan leher menggunakan gerakan menepuk ke atas.</p>
+        <span class="step-tip">Hindari area sekitar mata</span>
+      </div>
+    </div>
+
+    <div class="step-item reveal reveal-delay-2">
+      <div class="step-num-wrap">
+        <div class="step-num">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-content">
+        <h3 class="step-title">Kunci dengan Moisturizer</h3>
+        <p class="step-desc">Diamkan 60 detik hingga serum terserap sempurna, lalu lanjutkan dengan pelembap dan tabir surya di pagi hari untuk proteksi maksimal.</p>
+        <span class="step-tip">SPF wajib di pagi hari</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  TESTIMONIALS                               -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="testimonials">
+  <div class="testi-header reveal">
+    <div class="section-eyebrow">Testimoni</div>
+    <h2 class="section-title">Mereka <em>Sudah</em><br>Membuktikan</h2>
+    <p class="section-desc">Hasil nyata dari pelanggan setia Glow Serum.</p>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testi-text">"Baru 2 minggu pakai, flek bekas jerawat di pipiku sudah mulai memudar. Tekstur kulitku juga jauh lebih halus dan glowing. Nggak nyesel sama sekali!"</p>
+      <div class="testi-author">
+        <div class="avatar">A</div>
+        <div class="author-info">
+          <span class="author-name">Anastasia R.</span>
+          <span class="author-meta">Jakarta · 27 tahun</span>
+        </div>
+        <span class="verified-badge">Verified</span>
+      </div>
+    </div>
+
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testi-text">"Serius ini serum terbaik yang pernah aku coba. Kulitku dulu kusam banget, sekarang teman-teman pada tanya aku pakai produk apa. Udah order botol ke-3!"</p>
+      <div class="testi-author">
+        <div class="avatar">D</div>
+        <div class="author-info">
+          <span class="author-name">Dinda P.</span>
+          <span class="author-meta">Bandung · 24 tahun</span>
+        </div>
+        <span class="verified-badge">Verified</span>
+      </div>
+    </div>
+
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testi-text">"Kulitku sensitif banget tapi ini aman! Nggak bikin merah atau perih. Pagi pakai ini terus dandan, riasannya jadi lebih nempel dan kulit keliatan fresh seharian."</p>
+      <div class="testi-author">
+        <div class="avatar">S</div>
+        <div class="author-info">
+          <span class="author-name">Sarah M.</span>
+          <span class="author-meta">Surabaya · 31 tahun</span>
+        </div>
+        <span class="verified-badge">Verified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  OFFER + COUNTDOWN                          -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="offer">
+  <div class="offer-badge">
+    <div class="pulse-dot"></div>
+    Penawaran Terbatas
+  </div>
+
+  <h2 class="offer-title reveal">Dapatkan <em>Harga</em><br>Spesial Hari Ini</h2>
+  <p class="offer-desc reveal">Promo ini hanya berlaku sampai stok habis. Sudah 200+ orang memesan hari ini!</p>
+
+  <div class="countdown-wrap reveal">
+    <p class="countdown-label">Penawaran berakhir dalam</p>
+    <div class="countdown-timer">
+      <div class="time-block">
+        <span class="time-num" id="hours">05</span>
+        <span class="time-label">Jam</span>
+      </div>
+      <div class="time-sep">:</div>
+      <div class="time-block">
+        <span class="time-num" id="minutes">47</span>
+        <span class="time-label">Menit</span>
+      </div>
+      <div class="time-sep">:</div>
+      <div class="time-block">
+        <span class="time-num" id="seconds">33</span>
+        <span class="time-label">Detik</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="offer-price-row reveal">
+    <span class="price-old">Rp220.000</span>
+    <span class="price-new">Rp149.000</span>
+    <span class="price-save">Hemat 32%</span>
+  </div>
+
+  <div class="offer-features reveal">
+    <div class="offer-feature"><span class="feature-check">✓</span> Gratis ongkir seluruh Indonesia</div>
+    <div class="offer-feature"><span class="feature-check">✓</span> Garansi uang kembali 30 hari</div>
+    <div class="offer-feature"><span class="feature-check">✓</span> BPOM terdaftar, 100% aman</div>
+    <div class="offer-feature"><span class="feature-check">✓</span> Pengiriman dalam 1–2 hari kerja</div>
+  </div>
+
+  <a href="https://wa.me/628123456789?text=Halo,%20saya%20ingin%20memesan%20Glow%20Serum%20dengan%20promo%20hari%20ini!" 
+     class="btn-primary reveal" target="_blank" rel="noopener"
+     style="width: 100%; max-width: 360px;">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Klaim Promo Sekarang
+  </a>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  FOOTER                                     -->
+<!-- ═══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo"><em>Glow</em> Serum</div>
+  <p class="footer-tagline">Radiance · Purity · Science</p>
+  <div class="footer-divider"></div>
+  <div class="footer-links">
+    <a href="#" class="footer-link">Kebijakan Privasi</a>
+    <a href="#" class="footer-link">Syarat & Ketentuan</a>
+    <a href="#" class="footer-link">Kontak</a>
+  </div>
+  <p class="footer-copy">© 2025 Glow Serum. Semua hak dilindungi.</p>
+</footer>
+
+<!-- WA Floating Button -->
+<a href="https://wa.me/628123456789?text=Halo,%20saya%20ingin%20memesan%20Glow%20Serum!" 
+   class="wa-float" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <div class="wa-ping"></div>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  Chat Kami
+</a>
+
+<script>
+  // ── SCROLL REVEAL ───────────────────────────
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── COUNTDOWN TIMER ─────────────────────────
+  function getEndTime() {
+    const key = 'glow_promo_end';
+    let end = localStorage.getItem(key);
+    if (!end) {
+      end = Date.now() + (5 * 3600 + 47 * 60 + 33) * 1000;
+      try { localStorage.setItem(key, end); } catch(e){}
+    }
+    return parseInt(end);
+  }
+
+  const endTime = getEndTime();
+
+  function updateCountdown() {
+    const now = Date.now();
+    let diff = Math.max(0, endTime - now);
+    const h = Math.floor(diff / 3600000);
+    diff %= 3600000;
+    const m = Math.floor(diff / 60000);
+    diff %= 60000;
+    const s = Math.floor(diff / 1000);
+    document.getElementById('hours').textContent   = String(h).padStart(2,'0');
+    document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+    document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
